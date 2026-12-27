@@ -37,10 +37,10 @@ Each task records the chosen answer, the person's confidence and the time taken.
 
 ## Status
 
-This project is at an early stage. Error 1 and follow-up 1 work from start to
-finish: a tiny demo shop triggers `Cannot read properties of undefined` on
-purpose, then a second piece of code shows a similar error without help. Error 2
-and follow-up 2 haven't been built, and answers aren't saved yet.
+All four tasks work from start to finish. A tiny demo shop triggers each main error
+on purpose, and each follow-up shows a similar error in different code without
+help. Answers are kept in memory only, so refreshing the page clears them. Saving
+them with Firebase is the next step.
 
 ## Tech stack
 

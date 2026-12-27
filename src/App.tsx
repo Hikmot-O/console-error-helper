@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ErrorScreen from "./ErrorScreen.tsx";
 import FollowUpScreen from "./FollowUpScreen.tsx";
+import ScreenIntro from "./ScreenIntro.tsx";
 import type { AnswerId } from "./answerOptions.ts";
 import { getGroup } from "./getGroup.ts";
 import { modeOrder, taskOrder, type TaskId } from "./studyConfig.ts";
@@ -19,9 +20,9 @@ function App() {
   // Firebase will save it later.
   const [responses, setResponses] = useState<StudyResponse[]>([]);
 
-  // Each submitted answer moves on to the next task. The last one stays open.
+  // Each submitted answer moves on to the next task.
   const finished = responses.length === taskOrder.length;
-  const taskId = taskOrder[finished ? taskOrder.length - 1 : responses.length];
+  const taskId = taskOrder[responses.length];
 
   function handleSubmit(
     answer: AnswerId,
@@ -41,16 +42,20 @@ function App() {
         <p className="mt-6">
           This link isn't complete. Please use the full link you were given.
         </p>
-      ) : taskId === "error-1" ? (
+      ) : finished ? (
+        <ScreenIntro afterAnswer>Thank you for taking part!</ScreenIntro>
+      ) : taskId === "error-1" || taskId === "error-2" ? (
         <ErrorScreen
+          key={taskId}
           errorId={taskId}
-          mode={modeOrder[group][0]}
+          mode={modeOrder[group][taskId]}
+          afterAnswer={responses.length > 0}
           onSubmit={handleSubmit}
         />
       ) : (
         <FollowUpScreen
+          key={taskId}
           followUpId={taskId}
-          submitted={finished}
           onSubmit={handleSubmit}
         />
       )}

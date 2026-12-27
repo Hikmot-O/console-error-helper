@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ShopCard from "./ShopCard.tsx";
 
 // This shop fails on purpose for the study. Do not fix it.
 
@@ -23,13 +24,7 @@ function Shop() {
   }
 
   return (
-    <section
-      aria-labelledby="shop-heading"
-      className="rounded-xl border border-ink/15 bg-white p-6"
-    >
-      <h2 id="shop-heading" className="text-xl font-semibold">
-        Tiny Shop
-      </h2>
+    <ShopCard buttonLabel="Show today's deal" onClick={showDeal} result={deal}>
       <ul className="mt-4 divide-y divide-ink/10">
         {products.map((product) => (
           <li key={product.id} className="flex justify-between py-3">
@@ -38,17 +33,7 @@ function Shop() {
           </li>
         ))}
       </ul>
-      <button
-        type="button"
-        onClick={showDeal}
-        className="mt-4 cursor-pointer rounded-lg bg-brand px-4 py-2.5 font-medium text-white hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-      >
-        Show today's deal
-      </button>
-      <p aria-live="polite" className="mt-3">
-        {deal}
-      </p>
-    </section>
+    </ShopCard>
   );
 }
 
