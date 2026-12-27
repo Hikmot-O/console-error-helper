@@ -24,11 +24,12 @@ function showDeal() {
   },
   "follow-up-1": {
     code: `const cities = ["Lagos", "Accra", "Nairobi"];
+const labels = [];
 
 for (let i = 0; i <= cities.length; i++) {
-  console.log(cities[i].toUpperCase());
+  labels.push(cities[i].toUpperCase());
 }`,
-    location: "(line 4)",
+    location: "(line 5)",
   },
 };
 
