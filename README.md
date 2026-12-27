@@ -14,19 +14,32 @@ The project compares two modes:
 - **Guide mode** asks short questions that point to the evidence, so people
   work it out themselves.
 
+## Study design
+
+The study is planned as a within-participants design with 8-12 people. Each
+person sees four errors, two in each mode. The order alternates between two
+groups:
+
+| Group | Error 1 | Error 2 | Error 3 | Error 4 |
+| --- | --- | --- | --- | --- |
+| A | Explain | Guide | Explain | Guide |
+| B | Guide | Explain | Guide | Explain |
+
+**Limitation:** because each person sees both modes, using one may affect how
+they do with the other. Alternating the order reduces this but doesn't remove it.
+
 ## Status
 
-This project is at an early stage. The React, Vite and TypeScript setup is in
-place, but neither mode has been built yet.
-
-The next step is a tiny demo shop that triggers a common error on purpose:
-`Cannot read properties of undefined`. This gives both modes a real error to
-work with.
+This project is at an early stage. A tiny demo shop triggers the first of the four
+errors on purpose: `Cannot read properties of undefined`. Both modes share one
+help panel, which has placeholder text for now. After the error, people also see
+the code and a question about the cause. The other three errors haven't been
+built, and answers aren't saved yet.
 
 ## Tech stack
 
-- **In use:** React, TypeScript, Vite, ESLint
-- **Planned:** Tailwind CSS, Firebase, Playwright
+- **In use:** React, TypeScript, Vite, Tailwind CSS, ESLint
+- **Planned:** Firebase, Playwright
 
 ## Running it locally
 
@@ -39,7 +52,8 @@ npm install
 npm run dev
 ```
 
-Then open the address shown in the terminal, usually `http://localhost:5173`.
+Then open the address shown in the terminal, usually `http://localhost:5173`, and
+add the group to the end: `/?group=a` or `/?group=b`.
 
 Other commands:
 

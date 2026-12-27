@@ -1,17 +1,9 @@
-import { useEffect, useState } from "react";
+type ConsolePanelProps = {
+  message: string;
+  location: string;
+};
 
-function ConsolePanel() {
-  const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    function handleError(event: ErrorEvent) {
-      setMessage(event.message);
-    }
-
-    window.addEventListener("error", handleError);
-    return () => window.removeEventListener("error", handleError);
-  }, []);
-
+function ConsolePanel({ message, location }: ConsolePanelProps) {
   return (
     <section
       aria-labelledby="console-heading"
@@ -22,7 +14,10 @@ function ConsolePanel() {
       </h2>
       <div aria-live="polite" className="mt-3 font-mono text-sm wrap-anywhere">
         {message ? (
-          <p className="text-console-error">{message}</p>
+          <div className="text-console-error">
+            <p>{message}</p>
+            <p className="pl-4">{location}</p>
+          </div>
         ) : (
           <p className="text-white/70">No errors yet.</p>
         )}
