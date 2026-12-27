@@ -1,3 +1,5 @@
+import TextWithCode from "./TextWithCode.tsx";
+
 type HelpPanelProps = {
   points: string[];
 };
@@ -14,7 +16,7 @@ function HelpPanel({ points }: HelpPanelProps) {
       <ol className="mt-4 list-decimal space-y-4 pl-5 marker:font-semibold marker:text-brand">
         {points.map((point) => (
           <li key={point} className="pl-1">
-            {point}
+            <TextWithCode text={point} />
           </li>
         ))}
       </ol>

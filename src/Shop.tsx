@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+// This shop fails on purpose for the study. Do not fix it.
+
 type Product = {
   id: number;
   name: string;
@@ -16,7 +18,6 @@ function Shop() {
   const [deal, setDeal] = useState("");
 
   function showDeal() {
-    // Deliberate bug for the study: do not fix.
     const product = products[products.length];
     setDeal(`Today's deal: ${product.name}`);
   }

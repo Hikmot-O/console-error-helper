@@ -11,21 +11,19 @@ function CodePanel({ code }: CodePanelProps) {
       <h2 id="code-heading" className="text-sm font-medium">
         Code
       </h2>
-      <pre
-        tabIndex={0}
-        role="group"
-        aria-labelledby="code-heading"
-        className="mt-3 overflow-x-auto font-mono text-sm leading-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-      >
+      <pre className="mt-3 font-mono text-sm leading-6">
         {code.split("\n").map((line, index) => (
-          <code key={index} className="block">
+          <code key={index} className="flex gap-4">
             <span
               aria-hidden="true"
-              className="mr-4 inline-block w-5 text-right text-white/60 select-none"
+              className="w-5 shrink-0 text-right text-white/60 select-none"
             >
               {index + 1}
             </span>
-            {line}
+            {/* Long lines wrap, so no code is hidden on small screens. */}
+            <span className="min-w-0 wrap-anywhere whitespace-pre-wrap">
+              {line}
+            </span>
           </code>
         ))}
       </pre>

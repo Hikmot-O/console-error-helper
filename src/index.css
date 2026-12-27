@@ -17,3 +17,8 @@ body {
   background-color: var(--color-page);
   color: var(--color-ink);
 }
+
+/* Show code exactly as typed: the font would otherwise draw <= as one symbol. */
+code {
+  font-variant-ligatures: none;
+}
