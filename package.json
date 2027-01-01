@@ -7,16 +7,21 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:flow": "playwright test",
+    "test:rules": "npx firebase-tools@16 emulators:exec --only firestore --project demo-console-error-helper \"node --test tests/firestore.rules.test.mjs\""
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0",
     "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "firebase": "^13.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

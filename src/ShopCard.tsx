@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Button from "./Button.tsx";
 
 type ShopCardProps = {
   buttonLabel: string;
@@ -17,13 +18,9 @@ function ShopCard({ buttonLabel, onClick, result, children }: ShopCardProps) {
         Tiny Shop
       </h2>
       {children}
-      <button
-        type="button"
-        onClick={onClick}
-        className="mt-4 cursor-pointer rounded-lg bg-brand px-4 py-2.5 font-medium text-white hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-      >
+      <Button type="button" onClick={onClick} className="mt-4">
         {buttonLabel}
-      </button>
+      </Button>
       <p aria-live="polite" className="mt-3">
         {result}
       </p>

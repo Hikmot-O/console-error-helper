@@ -9,10 +9,15 @@ import type { FollowUpId } from "./studyConfig.ts";
 
 type FollowUpScreenProps = {
   followUpId: FollowUpId;
+  progress: string;
   onSubmit: (answer: AnswerId, confidence: number, timeTakenMs: number) => void;
 };
 
-function FollowUpScreen({ followUpId, onSubmit }: FollowUpScreenProps) {
+function FollowUpScreen({
+  followUpId,
+  progress,
+  onSubmit,
+}: FollowUpScreenProps) {
   const startedAt = useRef(0);
   const { code, location } = codeSamples[followUpId];
 
@@ -27,8 +32,9 @@ function FollowUpScreen({ followUpId, onSubmit }: FollowUpScreenProps) {
 
   return (
     <>
-      <ScreenIntro afterAnswer>
-        Now use the code and console to work out what caused this error.
+      <ScreenIntro progress={progress}>
+        This is a new piece of code. This time there's no help. Use the code and
+        console to work out what caused the error.
       </ScreenIntro>
       <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         <div className="min-w-0">

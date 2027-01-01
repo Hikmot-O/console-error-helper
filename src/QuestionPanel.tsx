@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from "react";
+import Button from "./Button.tsx";
+import Choice from "./Choice.tsx";
 import TextWithCode from "./TextWithCode.tsx";
 import { answerIds, type AnswerId } from "./answerOptions.ts";
 
@@ -33,20 +35,16 @@ function QuestionPanel({ options, onSubmit }: QuestionPanelProps) {
           <legend className="font-medium">What caused the error?</legend>
           <div className="mt-2 space-y-2">
             {answerIds.map((id) => (
-              <label
+              <Choice
                 key={id}
-                className="flex cursor-pointer items-start gap-3 rounded-lg border border-ink/15 p-3 has-checked:border-brand has-checked:bg-brand/5"
+                type="radio"
+                name="answer"
+                value={id}
+                checked={answer === id}
+                onChange={() => setAnswer(id)}
               >
-                <input
-                  type="radio"
-                  name="answer"
-                  value={id}
-                  checked={answer === id}
-                  onChange={() => setAnswer(id)}
-                  className="mt-1 size-4 shrink-0 accent-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                />
                 <TextWithCode text={options[id]} />
-              </label>
+              </Choice>
             ))}
           </div>
         </fieldset>
@@ -68,20 +66,19 @@ function QuestionPanel({ options, onSubmit }: QuestionPanelProps) {
                   className="size-4 accent-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 />
                 <span>{level}</span>
-                {level === 1 && <span className="text-sm">not at all</span>}
-                {level === 5 && <span className="text-sm">very</span>}
+                {level === 1 && <span>not at all</span>}
+                {level === 5 && <span>very</span>}
               </label>
             ))}
           </div>
         </fieldset>
 
-        <button
+        <Button
           type="submit"
           disabled={answer === null || confidence === null}
-          className="cursor-pointer rounded-lg bg-brand px-4 py-2.5 font-medium text-white hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-ink/70"
         >
           Submit
-        </button>
+        </Button>
       </form>
     </section>
   );

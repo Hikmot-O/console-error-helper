@@ -1,27 +1,25 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { useFocusOnMount } from "./useFocusOnMount.ts";
 
 type ScreenIntroProps = {
-  // True when this screen follows a submitted answer.
-  afterAnswer: boolean;
+  progress: string;
   children: ReactNode;
 };
 
-function ScreenIntro({ afterAnswer, children }: ScreenIntroProps) {
-  const ref = useRef<HTMLParagraphElement>(null);
-
-  // After an answer, go to the top of the new screen and move focus to this
-  // text so screen readers announce it.
-  useEffect(() => {
-    if (!afterAnswer) return;
-    window.scrollTo(0, 0);
-    ref.current?.focus({ preventScroll: true });
-  }, [afterAnswer]);
+function ScreenIntro({ progress, children }: ScreenIntroProps) {
+  const progressRef = useFocusOnMount<HTMLParagraphElement>();
 
   return (
-    <p ref={ref} tabIndex={-1} className="mt-3 outline-none">
-      {afterAnswer && "Answer recorded. "}
-      {children}
-    </p>
+    <div className="mt-3">
+      <p
+        ref={progressRef}
+        tabIndex={-1}
+        className="w-fit font-semibold text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+        {progress}
+      </p>
+      <p className="mt-1 font-medium">{children}</p>
+    </div>
   );
 }
 

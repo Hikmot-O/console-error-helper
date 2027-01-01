@@ -19,7 +19,7 @@ export const helpContent: Record<ErrorId, Record<Mode, string[]>> = {
     explain: [
       "The error means the code called `map` on something that doesn't have it.",
       "Arrays have `map`, but `response` is an object that contains an array.",
-      "On line 7, `items` holds that whole object, so there is no `map` to call.",
+      "On line 7, `items` is set to that object, so there is no `map` to call.",
     ],
     guide: [
       "The error says `items.map` is not a function. What kind of value has `map`?",

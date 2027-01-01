@@ -1,0 +1,43 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Visitors may create one valid record. Reading, editing and deleting are
+    // not mentioned, and Firestore refuses anything that isn't allowed.
+    match /responses/{id} {
+      allow create: if isRandomId(id) && isValidRecord(request.resource.data);
+    }
+
+    // The format crypto.randomUUID() makes.
+    function isRandomId(id) {
+      return id.matches('^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$');
+    }
+
+    function hasExactly(data, fields) {
+      return data is map && data.keys().hasAll(fields) && data.keys().hasOnly(fields);
+    }
+
+    function isValidRecord(data) {
+      return hasExactly(data, ['group', 'experience', 'consoleUse', 'results'])
+        && data.group in ['a', 'b']
+        && data.experience in ['under-1', '1-2', '3-5', 'over-5']
+        && data.consoleUse in ['never', 'sometimes', 'often']
+        && hasExactly(data.results, ['error-1', 'follow-up-1', 'error-2', 'follow-up-2'])
+        && isValidResult(data.results['error-1'])
+        && isValidResult(data.results['follow-up-1'])
+        && isValidResult(data.results['error-2'])
+        && isValidResult(data.results['follow-up-2']);
+    }
+
+    function isValidResult(result) {
+      return hasExactly(result, ['answer', 'confidence', 'timeTakenMs'])
+        && result.answer in ['A', 'B', 'C', 'D']
+        && result.confidence is int
+        && result.confidence >= 1 && result.confidence <= 5
+        // At most 7 days, in milliseconds.
+        && result.timeTakenMs is int
+        && result.timeTakenMs >= 0 && result.timeTakenMs <= 604800000;
+    }
+  }
+}

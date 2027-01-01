@@ -16,14 +16,14 @@ const shops = { "error-1": Shop, "error-2": NewArrivals };
 type ErrorScreenProps = {
   errorId: ErrorId;
   mode: Mode;
-  afterAnswer: boolean;
+  progress: string;
   onSubmit: (answer: AnswerId, confidence: number, timeTakenMs: number) => void;
 };
 
 function ErrorScreen({
   errorId,
   mode,
-  afterAnswer,
+  progress,
   onSubmit,
 }: ErrorScreenProps) {
   const error = useLastError();
@@ -37,7 +37,7 @@ function ErrorScreen({
 
   return (
     <>
-      <ScreenIntro afterAnswer={afterAnswer}>
+      <ScreenIntro progress={progress}>
         Click the button, then use the code, console and help to work out what
         caused the error.
       </ScreenIntro>
